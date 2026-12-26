@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffcf7">
+  <title>家常食堂 · 鸡胸肉、鸡腿和牛肉菜谱</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="icon" href="assets/chick.svg">
+  <script src="data/recipes.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/chick.svg" width="50" height="50" alt="">家常食堂</a>
+      <nav aria-label="网站导航">
+        <a href="#home">菜谱首页</a>
+        <a href="#collections">菜谱合集</a>
+        <a href="#saved">我的收藏</a>
+      </nav>
+      <div class="tools">
+        <label class="search"><span data-icon="search"></span><input type="search" placeholder="搜索菜名、食材或序号" aria-label="搜索菜名、食材或序号" autocomplete="off"></label>
+        <button class="random" id="random"><span data-icon="dice"></span>随机一道</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-label="今日推荐">
+      <div class="cloth"></div>
+      <div class="sticks"></div>
+      <img class="plate" alt="" src="assets/images/plate-137.webp" fetchpriority="high">
+      <div class="note"><span></span><svg viewBox="0 0 96 58" aria-hidden="true"><path d="M4 4C1 30 23 50 69 41Q80 39 88 33M67 27Q80 29 91 32Q85 40 79 51"/></svg></div>
+      <svg class="spark" viewBox="0 0 60 56" aria-hidden="true"><path d="M9 33 22 12M23 39 47 24M28 51 48 49"/></svg>
+      <div class="hero-copy" aria-live="polite">
+        <div class="eyebrow"><span data-icon="sun"></span>今日推荐</div>
+        <h1></h1>
+        <p></p>
+        <div class="actions"><button class="primary" id="read">查看做法<span data-icon="arrow"></span></button><button class="heart" id="heroSave"></button></div>
+      </div>
+      <div class="dots"></div>
+      <div class="arrows"><button id="previous" aria-label="上一道" data-icon="left"></button><button id="next" aria-label="下一道" data-icon="right"></button></div>
+    </section>
+    <section class="catalog" aria-labelledby="heading">
+      <div class="section-top">
+        <h2 id="heading"></h2><span id="count" role="status"></span>
+        <div class="series" role="group" aria-label="按原文件系列筛选">
+          <button>全部系列</button><button>鸡胸肉</button><button>鸡腿</button><button>牛肉</button>
+        </div>
+        <div class="options">
+          <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="排序方式"><option value="id">序号升序</option><option value="reverse">序号降序</option><option value="length">视频最短</option><option value="name">菜名排序</option></select><span data-icon="down"></span></label>
+          <div class="layouts"><button data-layout="grid" data-icon="grid" aria-label="网格视图" aria-pressed="true"></button><button data-layout="list" data-icon="list" aria-label="列表视图" aria-pressed="false"></button></div>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="做法筛选"></div>
+      <div id="cards" class="grid"></div>
+      <div class="empty" hidden><span data-icon="book"></span><p></p><button class="primary" id="reset">查看全部菜谱</button></div>
+    </section>
+  </main>
+  <footer class="wrap">菜谱与画面来自 <a href="https://space.bilibili.com/107223144" target="_blank" rel="noopener noreferrer">火焰魔法师gogo · 哔哩哔哩</a></footer>
+  <dialog aria-labelledby="recipeTitle">
+    <div class="sheet">
+      <button class="close" data-icon="close" aria-label="关闭" autofocus></button>
+      <div id="detail"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
